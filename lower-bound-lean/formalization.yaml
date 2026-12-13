@@ -1,0 +1,198 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Union-Closed Sets Conjecture Lower Bound (C_6a: C_6 >= 38288 / 100000)"
+  description: >-
+    Self-contained unconditional Lean 4.36.0 + Mathlib v4.36.0 formalization
+    proving C_6 >= 38288 / 100000 (= 0.38288) and C_6 <= 1 / 2 for Frankl's
+    union-closed sets conjecture (teorth/optimizationproblems constant 6a).
+    Provides an independent, self-contained Lean 4.36.0 proof of C_6 >= 0.38288
+    without relying on the two numerical assumptions of Liu (2023, arXiv:2306.08824);
+    stronger unconditional lower bounds have already been proved by Jiang (2026,
+    arXiv:2609.08291, 0.38288525*) and Costa and Sadhu (2026, arXiv:2610.02295,
+    0.3828852549667978*, who also removed Liu's assumptions unconditionally).
+    Uses the conditionally-i.i.d.
+    perturbation f_70(s) = (7 / 10) s (1 - s), mixture weight beta = 189 / 1000,
+    and quadratic Lagrange multiplier lambda = 16205 / 10000 to reduce the
+    conjecture via finite-distribution Shannon entropy to two pointwise 2D kernel
+    inequalities: an analytic rank-1 inequality proved via polynomial cancellation
+    and a degree-6 polynomial factorization and interval nonnegativity estimate,
+    and a second kernel inequality proved via concavity of u_2, left/right boundary
+    strips (with four left-strip numerical checks), and a 456-rectangle bilinear
+    envelope across 58 vertical strips checked by kernel reduction (decide) under
+    standard axioms [propext, Quot.sound, Classical.choice].
+  authors:
+    - "G. Du"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.CO"
+    - "cs.IT"
+  msc2020:
+    - "05D05"
+    - "94A17"
+
+sources:
+  - title: "Beyond Liu's 0.382709 threshold for the union-closed sets conjecture"
+    authors:
+      - "Simone Costa"
+      - "Ankan Sadhu"
+    id: "arxiv:2610.02295"
+    type: "paper"
+    location: "https://arxiv.org/abs/2610.02295"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the unconditional lower bounds C_6 > 0.3827090879* (Theorem 1.1)
+      and C_6 >= 0.3828852549667978* (Theorem 1.2, using Liu Example 5 perturbation
+      l*s*(1-s) with l ~ 0.7045), removing Liu's assumptions unconditionally and
+      mathematically implying C_6 >= 38288 / 100000 ([CS2026]). The present
+      repository adapts this conditionally-i.i.d. perturbation framework (with
+      l = 7/10) into a self-contained Lean 4.36.0 formalization of 0.38288.
+  - title: "Entropy bounds and global couplings for union-closed families"
+    authors:
+      - "Yunjiang Jiang"
+    id: "arxiv:2609.08291"
+    type: "paper"
+    location: "https://arxiv.org/abs/2609.08291"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the unconditional computer-assisted lower bound
+      C_6 >= 1531541 / 4000000 = 0.38288525* (Theorem 1.1, [Jia2026]).
+  - title: "Optimization Problems: Constant 6a (Union closed sets conjecture)"
+    contributors:
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/6a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/6a.md"
+    relationship: "background"
+    note: >-
+      Canonical problem registry defining C_6 for Frankl's union-closed sets
+      conjecture, tracking Cambie (2022) and Yu (2022, 0.38234), Liu (2023,
+      approx. 0.38271 conditional), Jiang (2026, 0.38288525*), Costa and Sadhu
+      (2026, 0.3828852549667978*), and Frankl's conjectured equality C_6 = 1/2.
+  - title: "Improving the Lower Bound for the Union-closed Sets Conjecture via Conditionally IID Coupling"
+    authors:
+      - "Jingbo Liu"
+    id: "arxiv:2306.08824"
+    type: "paper"
+    location: "https://arxiv.org/abs/2306.08824"
+    relationship: "adapts"
+    note: >-
+      Introduces the conditionally-i.i.d. coupling framework and obtains 0.38271
+      conditional on two unproved numerical conjectures.
+    author_endorsement: "not-contacted"
+  - title: "A constant lower bound for the union-closed sets conjecture"
+    authors:
+      - "Justin Gilmer"
+    id: "arxiv:2211.09055"
+    type: "paper"
+    location: "https://arxiv.org/abs/2211.09055"
+    relationship: "background"
+    note: >-
+      Introduces the information-theoretic entropy coupling approach establishing
+      the first constant lower bound C_6 >= 0.01.
+    author_endorsement: "not-contacted"
+  - title: "Improved lower bound for the union-closed sets conjecture"
+    authors:
+      - "Ryan Alweiss"
+      - "Brice Huang"
+      - "Mark Sellke"
+    id: "arxiv:2211.11731"
+    type: "paper"
+    location: "https://arxiv.org/abs/2211.11731"
+    relationship: "background"
+    note: >-
+      Sharpened Gilmer's independent-coupling entropy inequality to the
+      golden-ratio threshold (3 - sqrt(5)) / 2.
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline numerical optimization selected the rational coupling parameters
+        (f_70, beta = 189 / 1000, lambda = 16205 / 10000) and constructed the
+        58-strip, 456-rectangle rational partition of the interior domain.
+        AI assistants then drafted and refined the Lean 4.36.0 formalization of
+        the finite-distribution entropy reduction, analytic rank-1 and boundary
+        inequalities, pure-integer interval arithmetic soundness, and kernel-checked
+        cover verification using compiler diagnostics.
+
+status:
+  scope: >-
+    Proves unconditionally on Mathlib v4.36.0 with zero measure theory that
+    BddAbove {c : R | AdmissibleBound c}, AdmissibleBound (38288 / 100000),
+    38288 / 100000 <= C_6, 38271 / 100000 < C_6, and C_6 <= 1 / 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "C6a.c6a_union_closed_lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    None in the target statement: C6a.IsUnionClosed, C6a.AdmissibleBound, and
+    C6a.C_6 are defined directly over finite families Finset (Finset (Fin N)) in
+    Challenge.lean, matching teorth/optimizationproblems constants/6a.md with no
+    extra hypotheses. Limitation: proves the rational lower bound 38288 / 100000
+    inside Lean 4.36.0; stronger unconditional bounds exist in the literature
+    (Jiang 2026, 0.38288525*; Costa and Sadhu 2026, 0.3828852549667978*), and
+    Frankl's conjecture C_6 = 1 / 2 remains open.
+
+alignment:
+  namespace: "C6a"
+  statements:
+    - source: "Frankl's union-closed sets conjecture constant C_6 >= 38288 / 100000 and C_6 <= 1 / 2"
+      lean: "C6a.c6a_union_closed_lower_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Information-theoretic conditionally-i.i.d. coupling reduction"
+      lean: "C6a.union_closed_lb_of_kernels"
+      module: "UnionClosedLowerBound.EntropyCoupling"
+      status: "proved"
+    - source: "Analytic rank-1 kernel lower bound (Inequality 1)"
+      lean: "C6a.ineq1_f70"
+      module: "UnionClosedLowerBound.RankOneInequality"
+      status: "proved"
+    - source: "Global concavity of u_2 on (0, 1)"
+      lean: "C6a.u2_concave_Ioo"
+      module: "UnionClosedLowerBound.KernelInequalityAndMain"
+      status: "proved"
+    - source: "456-rectangle 58-strip bilinear kernel certificate"
+      lean: "C6a.stripCover_valid"
+      module: "UnionClosedLowerBound.RectangleCover"
+      status: "proved"
+    - source: "Pointwise 2D quadratic-Lagrange kernel inequality (Inequality 2)"
+      lean: "C6a.ineq2_f70"
+      module: "UnionClosedLowerBound.KernelInequalityAndMain"
+      status: "proved"
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Machine-checked by Lean 4.36.0 as part of producing the work. No independent
+    human or third-party referee report accompanies this formalization.
+
+acknowledgements: >-
+  Built on Lean 4.36.0 and Mathlib v4.36.0. Builds mathematically on the entropy
+  coupling approach of Gilmer (2022), Alweiss, Huang, and Sellke (2022), and the
+  conditionally-i.i.d. coupling framework of Liu (2023).
