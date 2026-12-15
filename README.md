@@ -1,21 +1,16 @@
-# Lower Bound for Frankl's Union-Closed Sets Conjecture (`C_6a`: $C_6 \ge 0.38288$)
+# A Lean Proof of the `0.38288` Bound for Union-Closed Families
 
-Lean 4.36.0 (+ Mathlib v4.36.0) unconditional formalization proving a machine-checked lower bound on the union-closed sets constant $C_6$ ([`teorth/optimizationproblems` constant `6a`](https://teorth.github.io/optimizationproblems/constants/6a.html)).
+We prove in Lean that the union-closed sets constant $C_6$ ([`teorth/optimizationproblems` entry `6a`](https://teorth.github.io/optimizationproblems/constants/6a.html)) satisfies $C_6 \ge 38288 / 100000 = 0.38288$ (together with the elementary upper bound $C_6 \le 1 / 2$ ensuring the supremum is well defined). The proof adapts Liu's conditionally independent coupling and Costa–Sadhu's perturbation framework without relying on Liu's two numerical hypotheses; stronger bounds and stronger Lean formalizations have been reported elsewhere.
 
-## Contents
-
-| Directory | Bound | Main Theorem | Palomar Config |
-| :--- | :--- | :--- | :--- |
-| [`lower-bound-lean/`](lower-bound-lean/) | $C_6 \ge 38288 / 100000 = 0.38288$ | `C6a.c6a_union_closed_lower_bound` | `lower-bound-lean/comparator.json` |
-
-This repository provides an independent, self-contained Lean 4.36.0 proof of $C_6 \ge 38288 / 100000 = 0.38288$ and $C_6 \le 1 / 2$ (using only Lean's standard axioms `propext`, `Quot.sound`, `Classical.choice`, without relying on the two numerical assumptions of Liu 2023). Stronger unconditional lower bounds have already been proved in the literature (marked with `*` as unrefereed preprints/candidates on `teorth/optimizationproblems`), notably Yunjiang Jiang (`[Jia2026]`, `arXiv:2609.08291`, $1531541 / 4000000 = 0.38288525^*$) and Simone Costa and Ankan Sadhu (`[CS2026]`, `arXiv:2610.02295`, Theorem 1.2, $0.3828852549667978^*$, who also removed Liu's assumptions unconditionally).
-
-See [`lower-bound-lean/README.md`](lower-bound-lean/README.md) for mathematical background, proof architecture, and build instructions.
+- Proof overview, selected prior bounds, and verification instructions: [`lower-bound-lean/README.md`](lower-bound-lean/README.md)
+- Main theorem: `C6a.c6a_union_closed_lower_bound` (`lower-bound-lean/Solution.lean`)
+- Comparator config: [`lower-bound-lean/comparator.json`](lower-bound-lean/comparator.json)
 
 ## Building
 
 ```bash
 cd lower-bound-lean
+lake exe cache get
 lake build Challenge Solution AxiomAudit
 ```
 
@@ -23,6 +18,10 @@ lake build Challenge Solution AxiomAudit
 
 Prepared with AI assistance.
 
+---
+
 ## License
 
-This work is licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
+Copyright (c) 2026 G. Du.
+
+This repository is licensed under [CC-BY-NC-SA-4.0](LICENSE) (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International).
